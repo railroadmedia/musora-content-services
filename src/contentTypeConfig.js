@@ -116,9 +116,17 @@ export const chapterField = `chapter[]{
                 }`
 
 export const descriptionField = 'description[0].children[0].text'
-// this pulls both any defined resources for the document as well as any resources in the parent document
-export const harmonyField = `"harmony": harmony{arrangement, "slug": notation->slug.current, "minPlayerVersion": notation->min_player_version}`
+// Harmony notation for the song's arrangement, or null until that arrangement is published.
+export const harmonyField = `"harmony": select(
+  harmony.notation->arrangements[arrangement == ^.harmony.arrangement][0].is_published == true => harmony{
+    arrangement,
+    "slug": notation->slug.current,
+    "minPlayerVersion": notation->min_player_version,
+    "instruments": notation->arrangements[arrangement == ^.arrangement][0].instruments
+  }
+)`
 
+// this pulls both any defined resources for the document as well as any resources in the parent document
 export const resourcesField = `[
           ... resource[]{resource_name, _key, "resource_url": coalesce('${CloudFrontURl}'+string::split(resource_aws.asset->fileURL, '${AWSUrl}')[1], resource_url )},
           ... coalesce(parent_content_reference[count(@->resource) > 0]->resource[]{resource_name, _key, "resource_url": coalesce('${CloudFrontURl}'+string::split(resource_aws.asset->fileURL, '${AWSUrl}')[1], resource_url )}, []),
