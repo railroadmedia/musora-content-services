@@ -66,6 +66,7 @@ import {
 
 import {
 	getAwardStatistics,
+	getAwardsUnlockedByCompleting,
 	getBadgeFields,
 	getCompletedAwards,
 	getCompletedAwardsByUser,
@@ -866,6 +867,7 @@ declare module 'musora-content-services' {
 		getAllStarted,
 		getAllStartedOrCompleted,
 		getAwardStatistics,
+		getAwardsUnlockedByCompleting,
 		getBadgeFields,
 		getCombinedAudioUrl,
 		getCompletedAwards,

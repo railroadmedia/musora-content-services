@@ -46,7 +46,6 @@ export interface AwardInfo {
   isCompleted: boolean
   completedAt: string | null
   completionData: AwardCompletionData | null
-  childIds: number[]
 }
 
 export interface ContentAwardsResponse {

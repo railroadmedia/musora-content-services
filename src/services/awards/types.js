@@ -4,7 +4,7 @@
  * @property {boolean} is_active - Whether the award is active
  * @property {string} name - Display name of the award
  * @property {string|null} logo - URL to logo image
- * @property {string|null badge - URL to badge image
+ * @property {string|null} badge - URL to badge image
  * @property {string|null} badge_rear - URL to badge rear image
  * @property {string} award - URL to award image
  * @property {number} content_id - Railcontent ID of the parent content (e.g., the learning path ID)
