@@ -120,7 +120,7 @@ export const descriptionField = 'description[0].children[0].text'
 export const harmonyField = `"harmony": select(
   harmony.notation->arrangements[arrangement == ^.harmony.arrangement][0].is_published == true => harmony{
     arrangement,
-    "slug": notation->slug.current,
+    "id": notation._ref,
     "minPlayerVersion": notation->min_player_version,
     "instruments": notation->arrangements[arrangement == ^.arrangement][0].instruments
   }
