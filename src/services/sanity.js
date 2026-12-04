@@ -1120,7 +1120,7 @@ export async function fetchSiblingContent(railContentId, brand = null) {
       'siblings-list': child[]->railcontent_id,
       'parents-list': ${parentReferenceField}->child[]->railcontent_id
     },
-    "related_lessons" : ${parentReferenceField}->child[${childrenFilter}]->{${queryFields}}
+    "related_lessons" : ${parentReferenceField}->child[${childrenFilter}]->{${queryFields} exclude_from_awards_calculation}
   }`
   let result = await fetchSanity(query, false, { processNeedAccess: true })
 
