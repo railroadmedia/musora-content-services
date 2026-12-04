@@ -235,7 +235,8 @@ function defineAwards(data) {
       progressPercentage: userProgress?.progress_percentage ?? 0,
       isCompleted: userProgress ? UserAwardProgressRepository.isCompleted(userProgress) : false,
       completedAt: userProgress?.completed_at,
-      completionData
+      completionData,
+      childIds: def.child_ids ?? []
     }
   })
 }
