@@ -54,7 +54,8 @@
  */
 
 import './types.js'
-import { awardDefinitions } from './internal/award-definitions'
+import { awardDefinitions, getEligibleChildIds } from './internal/award-definitions'
+import { getCollectionFromAward, getCompletionStates } from './internal/award-manager'
 import { AwardMessageGenerator } from './internal/message-generator'
 import db from '../sync/repository-proxy'
 import UserAwardProgressRepository from '../sync/repositories/user-award-progress'
@@ -217,6 +218,49 @@ export async function getContentAwardsByIds(contentIds) {
   } catch (error) {
     console.error(`Failed to get award status for content IDs ${contentIds}:`, error)
     return {}
+  }
+}
+
+/**
+ * @param {number} contentId - Railcontent ID of the content about to be completed
+ * @returns {Promise<string[]>} IDs of not-yet-completed awards that would become eligible if
+ * contentId were completed right now. Empty array on error (never throws).
+ */
+export async function getAwardsUnlockedByCompleting(contentId) {
+  try {
+    const awards = await awardDefinitions.getByContentId(contentId)
+    if (awards.length === 0) {
+      return []
+    }
+
+    const unlockedAwardIds = []
+
+    for (const award of awards) {
+      const alreadyCompleted = await db.userAwardProgress.hasCompletedAward(award._id)
+      if (alreadyCompleted) {
+        continue
+      }
+
+      const childIds = getEligibleChildIds(award)
+      if (childIds.length === 0) {
+        continue
+      }
+
+      const collection = getCollectionFromAward(award)
+      const completionStates = await getCompletionStates(childIds, collection)
+      const wouldBeEligible = completionStates.every(
+        state => state.completed || state.id === contentId
+      )
+
+      if (wouldBeEligible) {
+        unlockedAwardIds.push(award._id)
+      }
+    }
+
+    return unlockedAwardIds
+  } catch (error) {
+    console.error(`Failed to check awards unlocked by completing ${contentId}:`, error)
+    return []
   }
 }
 

@@ -7,7 +7,12 @@ import { STATE, COLLECTION_TYPE } from '../../sync/models/ContentProgress'
 import {getProgressStateByIds} from "../../contentProgress.js";
 import UserAwardProgressRepository from '../../sync/repositories/user-award-progress'
 
-async function getCompletionStates(contentIds, collection = null) {
+/**
+ * @param {number[]} contentIds
+ * @param {{type: string, id: number}|null} [collection]
+ * @returns {Promise<{id: number, completed: boolean}[]>}
+ */
+export async function getCompletionStates(contentIds, collection = null) {
   const progress = await getProgressStateByIds(contentIds, collection)
 
   return contentIds.map(id => {
@@ -18,7 +23,11 @@ async function getCompletionStates(contentIds, collection = null) {
   })
 }
 
-function getCollectionFromAward(award) {
+/**
+ * @param {import('../types').AwardDefinition} award
+ * @returns {{type: string, id: number}|null}
+ */
+export function getCollectionFromAward(award) {
   if (award.content_type === COLLECTION_TYPE.LEARNING_PATH && award.content_id) {
     return { type: COLLECTION_TYPE.LEARNING_PATH, id: award.content_id }
   }
