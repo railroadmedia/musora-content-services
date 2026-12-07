@@ -43,6 +43,8 @@ export interface RecordingTake {
   playback_status: RecordingPlaybackStatus
   feedback_eligible: boolean
   feedback_state: TakeFeedbackState
+  /** True when the lesson has been re-filmed since the take was recorded. Can lag a re-film by up to 10 minutes. */
+  recorded_on_previous_version: boolean
 }
 
 /** A take on a lesson, as every per-lesson list returns it: always numbered. */

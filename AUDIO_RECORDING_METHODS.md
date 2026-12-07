@@ -209,7 +209,7 @@ Paths are under `/api/audio-recording/v1`.
 | `getLessonFeedback(contentId)` | `GET /lesson-feedback?content_id=` | `{ feedback: { body, created_at, summary } \| null }` |
 | `getDailyFeedback(date)` | `GET /daily-feedback?date=` | same shape; `date` is `YYYY-MM-DD` |
 | `getWeeklyFeedback(weekStart)` | `GET /weekly-feedback?week_start=` | same shape; `week_start` must be a Monday or MPB answers 422 |
-| `listRecordings(...)`, `renameRecording(...)` | `GET /my-sessions`, `POST /rename` | each take carries `feedback_eligible` and `feedback_state` |
+| `listRecordings(...)`, `renameRecording(...)` | `GET /my-sessions`, `POST /rename` | each take carries `feedback_eligible`, `feedback_state` and `recorded_on_previous_version` (true when the lesson was re-filmed after the take was recorded; MPB caches the lesson's current video for 10 minutes, so it can lag a re-film by that much) |
 | `getRecordingIndicators(start?, end?)` | `GET /recorded-content-ids` | adds `reviewing_content_ids` (lessons with a take under review) and `feedback_content_ids` (lessons with a take whose feedback is available) |
 | `fetchAudioSettings()`, `updateAudioSettings({ coach_feedback_enabled })` | `GET` / `PATCH /settings` | the Feedback toggle |
 
