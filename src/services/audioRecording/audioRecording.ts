@@ -197,7 +197,21 @@ export interface TimelineChunk {
 
 export type PlaybackLatencySource = 'stored' | 'prior' | 'device'
 
+export interface TimelineLessonVideoEndpoint {
+  file: string
+  width: number
+  height: number
+}
+
+export interface TimelineLessonVideo {
+  hlsManifestUrl: string | null
+  video_playback_endpoints: TimelineLessonVideoEndpoint[]
+}
+
 export interface RecordingTimeline {
+  vimeo_id: string | null
+  // the video the take was recorded on, to sync with in place of the lesson's current one; null when unknown
+  lesson_video: TimelineLessonVideo | null
   video_time_ms_at_start: number | null
   duration_ms: number
   playback_rate_at_start: number | null
