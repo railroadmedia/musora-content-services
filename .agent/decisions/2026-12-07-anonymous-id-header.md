@@ -1,7 +1,7 @@
 ---
 date: 2026-12-07
 branch: feat/anonymous-id-header
-pr: TBD
+pr: https://github.com/railroadmedia/musora-content-services/pull/1122
 status: open
 tags: [[feat]]
 related: []
