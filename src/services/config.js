@@ -13,6 +13,7 @@ export let globalConfig = {
   localStorage: null,
   isMA: false,
   localTimezoneString: null, // In format: America/Vancouver
+  anonymousId: null,
   permissionsVersion: 'v2', // 'v1' or 'v2'
 }
 
@@ -115,6 +116,7 @@ export function initializeService(config) {
   globalConfig.localStorage = config.localStorage
   globalConfig.isMA = config.isMA || false
   globalConfig.localTimezoneString = config.localTimezoneString || null
+  globalConfig.anonymousId = config.anonymousId || null
   globalConfig.permissionsVersion = config.permissionsVersion || 'v2'
 
   if (config.localStorage) {

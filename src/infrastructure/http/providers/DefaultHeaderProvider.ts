@@ -17,6 +17,10 @@ export class DefaultHeaderProvider implements HeaderProvider {
       headers['X-Client-Platform'] = 'mobile'
     }
 
+    if (globalConfig.anonymousId) {
+      headers['X-Anonymous-Id'] = globalConfig.anonymousId
+    }
+
     return headers
   }
 }
