@@ -1,11 +1,14 @@
 import { DefaultHeaderProvider } from '../../../src/infrastructure/http/providers/DefaultHeaderProvider'
 import { globalConfig } from '../../../src/services/config.js'
+import { getAnonymousId } from '../../../src/services/feature-flags/anonymous-id'
 jest.mock('../../../src/services/config.js', () => ({
   globalConfig: {
     localTimezoneString: null,
     isMA: false,
-    anonymousId: null,
   }
+}))
+jest.mock('../../../src/services/feature-flags/anonymous-id', () => ({
+  getAnonymousId: jest.fn(() => null),
 }))
 describe('DefaultHeaderProvider', () => {
   let provider: DefaultHeaderProvider
@@ -13,7 +16,7 @@ describe('DefaultHeaderProvider', () => {
     provider = new DefaultHeaderProvider()
     globalConfig.localTimezoneString = null
     globalConfig.isMA = false
-    globalConfig.anonymousId = null
+    ;(getAnonymousId as jest.Mock).mockReturnValue(null)
   })
   test('always includes Content-Type and Accept headers', () => {
     const headers = provider.getHeaders()
@@ -38,12 +41,12 @@ describe('DefaultHeaderProvider', () => {
     const headers = provider.getHeaders()
     expect(headers['X-Client-Platform']).toBeUndefined()
   })
-  test('adds X-Anonymous-Id header when anonymousId is set', () => {
-    globalConfig.anonymousId = '9b2f6c1e-4d3a-4f8b-9c7e-2a1d5e6f7a8b'
+  test('adds X-Anonymous-Id header when an anonymous id is loaded', () => {
+    ;(getAnonymousId as jest.Mock).mockReturnValue('9b2f6c1e-4d3a-4f8b-9c7e-2a1d5e6f7a8b')
     const headers = provider.getHeaders()
     expect(headers['X-Anonymous-Id']).toBe('9b2f6c1e-4d3a-4f8b-9c7e-2a1d5e6f7a8b')
   })
-  test('omits X-Anonymous-Id header when anonymousId is not set', () => {
+  test('omits X-Anonymous-Id header when no anonymous id is loaded', () => {
     const headers = provider.getHeaders()
     expect(headers['X-Anonymous-Id']).toBeUndefined()
   })

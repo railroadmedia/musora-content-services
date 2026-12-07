@@ -13,7 +13,6 @@ export let globalConfig = {
   localStorage: null,
   isMA: false,
   localTimezoneString: null, // In format: America/Vancouver
-  anonymousId: null,
   permissionsVersion: 'v2', // 'v1' or 'v2'
 }
 
@@ -116,7 +115,6 @@ export function initializeService(config) {
   globalConfig.localStorage = config.localStorage
   globalConfig.isMA = config.isMA || false
   globalConfig.localTimezoneString = config.localTimezoneString || null
-  globalConfig.anonymousId = config.anonymousId || null
   globalConfig.permissionsVersion = config.permissionsVersion || 'v2'
 
   if (config.localStorage) {
@@ -126,6 +124,12 @@ export function initializeService(config) {
         console.error('Failed to initialize award definitions:', error)
       })
   }
+
+  import('./feature-flags/anonymous-id')
+    .then(({ loadAnonymousId }) => loadAnonymousId())
+    .catch(error => {
+      console.error('Failed to load the anonymous id:', error)
+    })
 
   /*
    * Reset only. This runs again whenever the session changes, and one user must

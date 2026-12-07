@@ -39,7 +39,6 @@
  * @property {Object} localStorage - Cache to use for localStorage
  * @property {boolean} isMA - Variable that tells if the library is used by MA or FEW
  * @property {string} localTimezoneString - The local timezone string in format: America/Vancouver
- * @property {string|null} [anonymousId] - A UUID the app keeps per device across login and logout, sent as X-Anonymous-Id so a feature flag variant assigned before signup holds after it
  * @property {('v1'|'v2')} [permissionsVersion='v1'] - Permissions system version to use ('v1' or 'v2')
  * @property {string} appEnv - App environment name
  */

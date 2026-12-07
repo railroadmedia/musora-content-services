@@ -1,5 +1,6 @@
 import { HeaderProvider } from '../interfaces/HeaderProvider'
 import { globalConfig } from '../../../services/config.js'
+import { getAnonymousId } from '../../../services/feature-flags/anonymous-id'
 
 export class DefaultHeaderProvider implements HeaderProvider {
   getHeaders(): Record<string, string> {
@@ -17,8 +18,9 @@ export class DefaultHeaderProvider implements HeaderProvider {
       headers['X-Client-Platform'] = 'mobile'
     }
 
-    if (globalConfig.anonymousId) {
-      headers['X-Anonymous-Id'] = globalConfig.anonymousId
+    const anonymousId = getAnonymousId()
+    if (anonymousId) {
+      headers['X-Anonymous-Id'] = anonymousId
     }
 
     return headers
