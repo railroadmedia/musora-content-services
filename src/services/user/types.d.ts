@@ -102,6 +102,7 @@ export interface PlayerSettings {
   auto_next: boolean
   auto_complete: boolean
   playlist_auto_next: boolean
+  animations_enabled: boolean
 }
 
 export interface UpdatePlayerSettingsData {
@@ -109,6 +110,7 @@ export interface UpdatePlayerSettingsData {
   auto_next?: boolean
   auto_complete?: boolean
   playlist_auto_next?: boolean
+  animations_enabled?: boolean
 }
 
 export interface PracticeGoals {

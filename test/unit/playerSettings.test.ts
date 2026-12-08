@@ -9,6 +9,7 @@ const mockPlayerSettings: PlayerSettings = {
   auto_next: true,
   auto_complete: true,
   playlist_auto_next: true,
+  animations_enabled: true,
 }
 
 describe('playerSettings', () => {
@@ -58,7 +59,7 @@ describe('playerSettings', () => {
     })
 
     test('sends all fields when all are provided', async () => {
-      const allFields = { auto_play: false, auto_next: false, auto_complete: false, playlist_auto_next: false }
+      const allFields = { auto_play: false, auto_next: false, auto_complete: false, playlist_auto_next: false, animations_enabled: false }
       await updatePlayerSettings(allFields)
       expect(mockPatch).toHaveBeenCalledWith(expect.any(String), allFields)
     })
