@@ -70,6 +70,7 @@ import {
 
 import {
 	getAwardStatistics,
+	getAwardsUnlockedByCompleting,
 	getBadgeFields,
 	getCompletedAwards,
 	getCompletedAwardsByUser,
@@ -865,6 +866,7 @@ export {
 	getAllStarted,
 	getAllStartedOrCompleted,
 	getAwardStatistics,
+	getAwardsUnlockedByCompleting,
 	getBadgeFields,
 	getCombinedAudioUrl,
 	getCompletedAwards,
