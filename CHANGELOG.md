@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.200.0](https://github.com/railroadmedia/musora-content-services/compare/v2.199.0...v2.200.0) (2026-12-08)
+
+
+### Features
+
+* **MU2-2119:** add animations_enabled to player settings types ([#1123](https://github.com/railroadmedia/musora-content-services/issues/1123)) ([5a7b8ac](https://github.com/railroadmedia/musora-content-services/commit/5a7b8acac000d97e288a3ac49624b9ebd48262b8))
+
 ## [2.199.0](https://github.com/railroadmedia/musora-content-services/compare/v2.198.1...v2.199.0) (2026-12-01)
 
 
