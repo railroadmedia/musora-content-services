@@ -98,6 +98,9 @@ export interface RecordingIndicators {
 export interface StartSessionExtras {
   date?: string
   startedAt?: number
+  // the lesson video and Soundslice slice that played, so the take keeps the version it was recorded on
+  vimeoId?: string | null
+  soundsliceSlug?: string | null
   timing?: Record<string, number | null> | null
   capture?: Record<string, unknown> | null
   device?: Record<string, unknown> | null
@@ -346,6 +349,8 @@ export async function startSession(
     video_time_ms: videoTimeMs,
     date: extras.date ?? new Date().toLocaleDateString('sv-SE'), // YYYY-MM-DD wall clock date in user's timezone
     started_at: extras.startedAt ?? Date.now(),
+    vimeo_id: extras.vimeoId ?? null,
+    soundslice_slug: extras.soundsliceSlug ?? null,
     timing: extras.timing ?? null,
     capture: extras.capture ?? null,
     device: extras.device ?? null,

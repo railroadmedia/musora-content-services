@@ -11,10 +11,13 @@ Starts a new recording session. Returns `{ folder, chunk_seconds }`.
 - `userId`: the recording user's id
 - `contentId`: lesson id (nullable)
 - `videoTimeMs`: video position when recording starts
-- `extras` (optional): `{ startedAt, timing: { playToGumMs, gumToRecorderStartMs }, capture: { userAgent, sampleRate, channelCount, echoCancellation, noiseSuppression, autoGainControl }, date }`
+- `extras` (optional): `{ startedAt, timing: { playToGumMs, gumToRecorderStartMs }, capture: { userAgent, sampleRate, channelCount, echoCancellation, noiseSuppression, autoGainControl }, date, vimeoId, soundsliceSlug }`
   — sync anchors for the ML side, written into the session's `metadata.json`. `date`
   defaults to the device's own local calendar day (`toLocaleDateString('sv-SE')`) if
   omitted — don't compute it yourself unless you need to override it.
+  `vimeoId` / `soundsliceSlug`: the lesson video and Soundslice slice the player loaded, so the
+  take keeps the version it was recorded on. MPB keeps them only when they match the lesson's
+  current version (cached up to 10 minutes) and otherwise reads it from Sanity; omit them if unknown.
 
 ### `createAudioChunkUploader(folder, extension)`
 Create **once per session**. Returns `{ upload, finish }`.
