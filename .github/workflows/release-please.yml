@@ -2,7 +2,7 @@ name: release-please
 
 on:
   push:
-    branches: [main]
+    branches: [test/release-please-dry-run]
   workflow_dispatch:
 
 permissions: {}
@@ -35,6 +35,7 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+          target-branch: test/release-please-dry-run
 
   # Runs when merging a release PR creates a release, or by hand from main (workflow_dispatch) for the first publish.
   publish:
@@ -43,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
+      packages: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,5 +69,5 @@ jobs:
           if npm view "${name}@${version}" version >/dev/null 2>&1; then
             echo "${name}@${version} is already published"
           else
-            npm publish
+            npm publish --dry-run
           fi
