@@ -37,10 +37,18 @@ you can also do the following:
 
 ## Installation
 
-To install the package, use npm:
+The package is private and lives in GitHub Packages as `@railroadmedia/musora-content-services`. Consumers keep importing
+`musora-content-services` through an npm alias:
 
-```bash
-npm install musora-content-services
+```json
+"musora-content-services": "npm:@railroadmedia/musora-content-services@2.x"
+```
+
+Add this to the consumer's `.npmrc`, with `NPM_GITHUB_TOKEN` set to a GitHub token that has `read:packages`:
+
+```
+@railroadmedia:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_GITHUB_TOKEN}
 ```
 
 ## Generating index.js and index.d.ts
@@ -54,56 +62,21 @@ the `excludeFromGeneratedIndex` array inside the service file.
 
 ## Publishing Package Updates
 
-To publish a new version to NPM run,
+Merging to `main` opens or updates a release-please PR with the next version and changelog. Merge that PR to tag the
+release and publish it to GitHub Packages (`.github/workflows/release-please.yml`). To publish by hand, run the
+release-please workflow on `main` from the Actions tab.
 
-```bash
-./publish.sh
-```
+## Symlinking
 
-## NPM reauthentication
-
-If you see this error displayed when publishing, you need to reauthenticate:
-
-```bash
-npm notice Publishing to https://registry.npmjs.org/ with tag latest and default access
-npm notice Access token expired or revoked. Please try logging in again.
-npm ERR! code E404
-npm ERR! 404 Not Found - PUT https://registry.npmjs.org/musora-content-services - Not found
-npm ERR! 404
-npm ERR! 404  'musora-content-services@2.99.6' is not in this registry.
-npm ERR! 404
-npm ERR! 404 Note that you can also install from a
-npm ERR! 404 tarball, folder, http url, or git url.
-```
-
-Use the shared musora_dev account in 1password ("NPM Access Token For musora_dev") 
-and update this value as `npmAccessToken` in the railenvironment credentials file.
-
-Alternatively, request your own account or renew your own token.
-Update railenvironment credentials file with your new account details
-
-```bash
-npmUserName=
-npmPassword=
-npmAccessToken=
-```
-
-Either restart the manager container (`docker restart railenvironmentdocker_manager`) 
-or run `./usr/local/bin/setup-npm.sh` inside the container to update the `~/.npmrc` file.
-
-## Symlinking 
-
-To link this package to the MWP repo for local development run,  
+To use this checkout in musora-platform-frontend for local development, run:
 
 ```bash
 ./link_mcs.sh
 ```
 
-If either of these commands fail due to permissions, 
-
-```
-chmod +x <command>
-```
+It replaces `node_modules/musora-content-services` in the consumer with a symlink to this checkout, inside the
+railenvironment manager container. Pass another folder in `applications/` to link a different consumer.
+Rerun it after `npm install` in the consumer, which replaces the link.
 
 ## Publish Documentation
 
