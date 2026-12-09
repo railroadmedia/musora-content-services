@@ -22,9 +22,17 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ secrets.PROD_DEPLOY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PROD_DEPLOY_APP_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v4
         id: release
         with:
+          # GITHUB_TOKEN would open the release PR without triggering pull_request workflows.
+          token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
