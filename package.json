@@ -1,5 +1,5 @@
 {
-  "name": "musora-content-services",
+  "name": "@railroadmedia/musora-content-services",
   "version": "2.201.2",
   "description": "A package for Musoras content services ",
   "main": "src/index.js",
@@ -60,5 +60,8 @@
   "exports": {
     ".": "./src/index.js",
     "./*": "./src/*"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
