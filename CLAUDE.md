@@ -218,7 +218,7 @@ initializeService({
 
 ## Publishing Workflow
 
-Merging to `main` opens or updates a release-please PR; merging that PR tags, updates CHANGELOG.md and publishes `@railroadmedia/musora-content-services` to GitHub Packages (`.github/workflows/release-please.yml`). Run that workflow on `main` (workflow_dispatch) to publish by hand. Consumers install it as `"musora-content-services": "npm:@railroadmedia/musora-content-services@2.x"` with `NPM_GITHUB_TOKEN` (read:packages) in `.npmrc`.
+Merge the release-please PR to publish (`.github/workflows/release-please.yml`); run that workflow on `main` to publish by hand. Consumer setup: README "Installation".
 
 ## Testing Framework
 
