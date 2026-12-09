@@ -1,5 +1,5 @@
 {
-  "name": "musora-content-services",
+  "name": "@railroadmedia/musora-content-services",
   "version": "2.201.2",
   "description": "A package for Musoras content services ",
   "main": "src/index.js",
@@ -8,7 +8,6 @@
     "prepare": "node scripts/gen-version.cjs",
     "build-index": "node tools/generate-index.cjs",
     "gen-sanity-types": "node tools/generate-sanity-types.cjs",
-    "release": "standard-version",
     "doc": "jsdoc -c jsdoc.json --verbose",
     "test": "jest",
     "test:integration": "jest --config=jest.integration.config.js",
@@ -20,7 +19,7 @@
     "url": "git+https://github.com/railroadmedia/musora-content-services.git"
   },
   "author": "Robert Willems",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "bugs": {
     "url": "https://github.com/railroadmedia/musora-content-services/issues"
   },
@@ -42,7 +41,6 @@
     "jsdoc": "^4.0.3",
     "jsdoc-babel": "^0.5.0",
     "prettier": "3.4.2",
-    "standard-version": "^9.5.0",
     "ts-jest": "^29.2.4"
   },
   "dependencies": {
@@ -60,5 +58,12 @@
   "exports": {
     ".": "./src/index.js",
     "./*": "./src/*"
-  }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ]
 }

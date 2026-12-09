@@ -115,11 +115,8 @@ npm run build-index                   # Generate index.js and index.d.ts from ex
 # Documentation
 npm run doc                           # Generate JSDoc documentation
 
-# Publishing
-./publish.sh                          # Publish new version to NPM (auto-increments version)
-
 # Local Development
-./link_mcs.sh                         # Symlink to musora-platform-frontend for local testing
+./link_mcs.sh [consumer]              # Symlink into a consumer's node_modules (default musora-platform-frontend)
 ```
 
 ## Architecture Overview
@@ -221,14 +218,7 @@ initializeService({
 
 ## Publishing Workflow
 
-1. Make changes and commit
-2. Run `./publish.sh` which:
-   - Checks for uncommitted changes
-   - Runs `npm run release` (standard-version for semver and CHANGELOG)
-   - Pushes to `project-v2` branch
-   - Publishes to NPM
-
-Version is auto-incremented in package.json and documented in CHANGELOG.md.
+Merge the release-please PR to publish (`.github/workflows/release-please.yml`); run that workflow on `main` to publish by hand. Consumer setup: README "Installation".
 
 ## Testing Framework
 
