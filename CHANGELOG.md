@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.201.3](https://github.com/railroadmedia/musora-content-services/compare/v2.201.2...v2.201.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* drop trailing whitespace from the README intro ([b4c50c3](https://github.com/railroadmedia/musora-content-services/commit/b4c50c38a91a647de9a476c92d6524372856c7d8))
+
 ### [2.201.2](https://github.com/railroadmedia/musora-content-services/compare/v2.201.1...v2.201.2) (2026-12-09)
 
 ### [2.201.1](https://github.com/railroadmedia/musora-content-services/compare/v2.201.0...v2.201.1) (2026-12-09)
