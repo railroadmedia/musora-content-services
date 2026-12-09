@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.201.2](https://github.com/railroadmedia/musora-content-services/compare/v2.201.1...v2.201.2) (2026-12-09)
+
 ### [2.201.1](https://github.com/railroadmedia/musora-content-services/compare/v2.201.0...v2.201.1) (2026-12-09)
 
 ## [2.201.0](https://github.com/railroadmedia/musora-content-services/compare/v2.200.2...v2.201.0) (2026-12-09)
