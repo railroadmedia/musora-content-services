@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.201.2](https://github.com/railroadmedia/musora-content-services/compare/v2.201.1...v2.201.2) (2026-12-09)
+
+### [2.201.1](https://github.com/railroadmedia/musora-content-services/compare/v2.201.0...v2.201.1) (2026-12-09)
+
+## [2.201.0](https://github.com/railroadmedia/musora-content-services/compare/v2.200.2...v2.201.0) (2026-12-09)
+
+
+### Features
+
+* **BEHSTP-794:** Send the lesson video and Soundslice slice that played when a recording starts ([44a764c](https://github.com/railroadmedia/musora-content-services/commit/44a764c31dff459fa759b4d871f4a171e2df9833))
+* **BEHSTP-794:** Type the video a take was recorded on in its recording timeline ([66f1998](https://github.com/railroadmedia/musora-content-services/commit/66f1998a71416efebdf90d3efe2e96c79ec49450))
+* **BEHSTP-795:** Type the take's recorded_on_previous_version flag ([b6e83c8](https://github.com/railroadmedia/musora-content-services/commit/b6e83c8706ee7243aee326b635ec0b5918380cfa))
+
+### [2.200.2](https://github.com/railroadmedia/musora-content-services/compare/v2.200.0...v2.200.2) (2026-12-08)
+
+### [2.200.1](https://github.com/railroadmedia/musora-content-services/compare/v2.200.0...v2.200.1) (2026-12-08)
+
+## [2.200.0](https://github.com/railroadmedia/musora-content-services/compare/v2.199.0...v2.200.0) (2026-12-08)
+
+
+### Features
+
+* **MU2-2119:** add animations_enabled to player settings types ([#1123](https://github.com/railroadmedia/musora-content-services/issues/1123)) ([5a7b8ac](https://github.com/railroadmedia/musora-content-services/commit/5a7b8acac000d97e288a3ac49624b9ebd48262b8))
+
+## [2.199.0](https://github.com/railroadmedia/musora-content-services/compare/v2.198.1...v2.199.0) (2026-12-01)
+
+
+### Features
+
+* **TP-1344:** melon introspection ([#1027](https://github.com/railroadmedia/musora-content-services/issues/1027)) ([ebffafe](https://github.com/railroadmedia/musora-content-services/commit/ebffafeda76b1a76a034868cc5343e23fed2e590))
+
+### [2.198.1](https://github.com/railroadmedia/musora-content-services/compare/v2.198.0...v2.198.1) (2026-11-27)
+
+## [2.198.0](https://github.com/railroadmedia/musora-content-services/compare/v2.197.4...v2.198.0) (2026-11-27)
+
+
+### Features
+
+* Audio Recording Stage 2 (AI Feedback) methods ([#1118](https://github.com/railroadmedia/musora-content-services/issues/1118)) ([c0ed254](https://github.com/railroadmedia/musora-content-services/commit/c0ed2543f659e4fce7795e247a239136f5b242ab))
+
 ### [2.197.4](https://github.com/railroadmedia/musora-content-services/compare/v2.197.3...v2.197.4) (2026-11-25)
 
 
