@@ -11,10 +11,13 @@ Starts a new recording session. Returns `{ folder, chunk_seconds }`.
 - `userId`: the recording user's id
 - `contentId`: lesson id (nullable)
 - `videoTimeMs`: video position when recording starts
-- `extras` (optional): `{ startedAt, timing: { playToGumMs, gumToRecorderStartMs }, capture: { userAgent, sampleRate, channelCount, echoCancellation, noiseSuppression, autoGainControl }, date }`
+- `extras` (optional): `{ startedAt, timing: { playToGumMs, gumToRecorderStartMs }, capture: { userAgent, sampleRate, channelCount, echoCancellation, noiseSuppression, autoGainControl }, date, vimeoId, soundsliceSlug }`
   — sync anchors for the ML side, written into the session's `metadata.json`. `date`
   defaults to the device's own local calendar day (`toLocaleDateString('sv-SE')`) if
   omitted — don't compute it yourself unless you need to override it.
+  `vimeoId` / `soundsliceSlug`: the lesson video and Soundslice slice the player loaded, so the
+  take keeps the version it was recorded on. MPB keeps them only when they match the lesson's
+  current version (cached up to 10 minutes) and otherwise reads it from Sanity; omit them if unknown.
 
 ### `createAudioChunkUploader(folder, extension)`
 Create **once per session**. Returns `{ upload, finish }`.
@@ -209,7 +212,7 @@ Paths are under `/api/audio-recording/v1`.
 | `getLessonFeedback(contentId)` | `GET /lesson-feedback?content_id=` | `{ feedback: { body, created_at, summary } \| null }` |
 | `getDailyFeedback(date)` | `GET /daily-feedback?date=` | same shape; `date` is `YYYY-MM-DD` |
 | `getWeeklyFeedback(weekStart)` | `GET /weekly-feedback?week_start=` | same shape; `week_start` must be a Monday or MPB answers 422 |
-| `listRecordings(...)`, `renameRecording(...)` | `GET /my-sessions`, `POST /rename` | each take carries `feedback_eligible` and `feedback_state` |
+| `listRecordings(...)`, `renameRecording(...)` | `GET /my-sessions`, `POST /rename` | each take carries `feedback_eligible`, `feedback_state` and `recorded_on_previous_version` (true when the lesson was re-filmed after the take was recorded; MPB caches the lesson's current video for 10 minutes, so it can lag a re-film by that much) |
 | `getRecordingIndicators(start?, end?)` | `GET /recorded-content-ids` | adds `reviewing_content_ids` (lessons with a take under review) and `feedback_content_ids` (lessons with a take whose feedback is available) |
 | `fetchAudioSettings()`, `updateAudioSettings({ coach_feedback_enabled })` | `GET` / `PATCH /settings` | the Feedback toggle |
 

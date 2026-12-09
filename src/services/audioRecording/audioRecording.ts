@@ -43,6 +43,8 @@ export interface RecordingTake {
   playback_status: RecordingPlaybackStatus
   feedback_eligible: boolean
   feedback_state: TakeFeedbackState
+  /** True when the lesson has been re-filmed since the take was recorded. Can lag a re-film by up to 10 minutes. */
+  recorded_on_previous_version: boolean
 }
 
 /** A take on a lesson, as every per-lesson list returns it: always numbered. */
@@ -96,6 +98,9 @@ export interface RecordingIndicators {
 export interface StartSessionExtras {
   date?: string
   startedAt?: number
+  // the lesson video and Soundslice slice that played, so the take keeps the version it was recorded on
+  vimeoId?: string | null
+  soundsliceSlug?: string | null
   timing?: Record<string, number | null> | null
   capture?: Record<string, unknown> | null
   device?: Record<string, unknown> | null
@@ -195,7 +200,21 @@ export interface TimelineChunk {
 
 export type PlaybackLatencySource = 'stored' | 'prior' | 'device'
 
+export interface TimelineLessonVideoEndpoint {
+  file: string
+  width: number
+  height: number
+}
+
+export interface TimelineLessonVideo {
+  hlsManifestUrl: string | null
+  video_playback_endpoints: TimelineLessonVideoEndpoint[]
+}
+
 export interface RecordingTimeline {
+  vimeo_id: string | null
+  // the video the take was recorded on, to sync with in place of the lesson's current one; null when unknown
+  lesson_video: TimelineLessonVideo | null
   video_time_ms_at_start: number | null
   duration_ms: number
   playback_rate_at_start: number | null
@@ -330,6 +349,8 @@ export async function startSession(
     video_time_ms: videoTimeMs,
     date: extras.date ?? new Date().toLocaleDateString('sv-SE'), // YYYY-MM-DD wall clock date in user's timezone
     started_at: extras.startedAt ?? Date.now(),
+    vimeo_id: extras.vimeoId ?? null,
+    soundslice_slug: extras.soundsliceSlug ?? null,
     timing: extras.timing ?? null,
     capture: extras.capture ?? null,
     device: extras.device ?? null,
