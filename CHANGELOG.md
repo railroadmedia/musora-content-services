@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.202.0](https://github.com/railroadmedia/musora-content-services/compare/v2.201.2...v2.202.0) (2026-12-09)
+
+
+### Features
+
+* Harmony PoC Integration ([#1116](https://github.com/railroadmedia/musora-content-services/issues/1116)) ([27fcae2](https://github.com/railroadmedia/musora-content-services/commit/27fcae26c79a25effb7409bbe669b1b11968767a))
+
 ### [2.201.2](https://github.com/railroadmedia/musora-content-services/compare/v2.201.1...v2.201.2) (2026-12-09)
 
 ### [2.201.1](https://github.com/railroadmedia/musora-content-services/compare/v2.201.0...v2.201.1) (2026-12-09)
