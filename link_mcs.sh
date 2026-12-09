@@ -1,26 +1,32 @@
 #!/bin/bash
+# Points a consumer's node_modules/musora-content-services at this checkout.
+# Usage: ./link_mcs.sh [consumer folder in applications/, default musora-platform-frontend]
+# On the host it reruns itself in the railenvironment manager container.
 
-# If this is giving you errors when trying to build on MWP after linking, try the more modern linking method of running
-# "yarn link ../musora-content-services/" from the MWP directory.
+set -e
 
-# Define the paths (edit these paths according to your directory structure)
-MUSORA_CONTENT_SERVICES_DIR="../musora-content-services"
-MUSORA_PLATFORM_FE_DIR="../musora-platform-frontend"
+CONSUMER="${1:-musora-platform-frontend}"
+MCS_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# Navigate to the musora-content-services directory and create a symlink
-echo "Linking musora-content-services..."
-cd "$MUSORA_CONTENT_SERVICES_DIR" || { echo "Directory not found: $MUSORA_CONTENT_SERVICES_DIR"; exit 1; }
-npm install
-npm link
+if [ ! -f /.dockerenv ]; then
+  exec docker exec railenvironmentdocker_manager bash -ic \
+    "nvm use 22 >/dev/null && '/app/${MCS_DIR#*/applications/}/link_mcs.sh' '$CONSUMER'"
+fi
 
-# Navigate to the musora-platform-frontend directory and link the package
-echo "Linking musora-content-services to musora-platform-frontend ..."
-cd "$MUSORA_PLATFORM_FE_DIR" || { echo "Directory not found: $MUSORA_PLATFORM_FE_DIR"; exit 1; }
-npm rm -fr node-modules
-npm install
-npm link musora-content-services
+CONSUMER_DIR="/app/$CONSUMER"
+[ -d "$CONSUMER_DIR" ] || { echo "Directory not found: $CONSUMER_DIR"; exit 1; }
 
-echo "Symlink created successfully. You can now test your changes locally."
+echo "Installing musora-content-services dependencies..."
+(cd "$MCS_DIR" && npm install)
 
-# Optional: If you want to run the frontend with the linked package
-#npm run dev
+if [ ! -d "$CONSUMER_DIR/node_modules" ]; then
+  echo "Installing $CONSUMER dependencies..."
+  (cd "$CONSUMER_DIR" && npm install)
+fi
+
+LINK="$CONSUMER_DIR/node_modules/musora-content-services"
+rm -rf "$LINK"
+ln -s "$(realpath --relative-to="$CONSUMER_DIR/node_modules" "$MCS_DIR")" "$LINK"
+
+echo "Linked $CONSUMER/node_modules/musora-content-services to $MCS_DIR."
+echo "Rerun this after npm install in $CONSUMER, which replaces the link."
