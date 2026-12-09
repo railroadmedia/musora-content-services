@@ -61,5 +61,9 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
-  }
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md"
+  ]
 }
