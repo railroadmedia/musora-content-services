@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.201.0](https://github.com/railroadmedia/musora-content-services/compare/v2.200.2...v2.201.0) (2026-12-09)
+
+
+### Features
+
+* **BEHSTP-794:** Send the lesson video and Soundslice slice that played when a recording starts ([44a764c](https://github.com/railroadmedia/musora-content-services/commit/44a764c31dff459fa759b4d871f4a171e2df9833))
+* **BEHSTP-794:** Type the video a take was recorded on in its recording timeline ([66f1998](https://github.com/railroadmedia/musora-content-services/commit/66f1998a71416efebdf90d3efe2e96c79ec49450))
+* **BEHSTP-795:** Type the take's recorded_on_previous_version flag ([b6e83c8](https://github.com/railroadmedia/musora-content-services/commit/b6e83c8706ee7243aee326b635ec0b5918380cfa))
+
 ### [2.200.2](https://github.com/railroadmedia/musora-content-services/compare/v2.200.0...v2.200.2) (2026-12-08)
 
 ### [2.200.1](https://github.com/railroadmedia/musora-content-services/compare/v2.200.0...v2.200.1) (2026-12-08)
