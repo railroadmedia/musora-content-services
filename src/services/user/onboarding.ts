@@ -20,7 +20,11 @@ export interface OnboardingSteps {
         content_id: number
       }
     | { accepted: false }
+  song?: number
+  song_test_variant?: SongTestVariant
 }
+
+export type SongTestVariant = 'control' | 'song'
 
 export interface StartOnboardingParams {
   email: string
