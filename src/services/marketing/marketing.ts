@@ -6,6 +6,7 @@ import { SanityQueryError } from '../../lib/sanity/runner'
 import type {
   FaqDocument,
   PracticeGoalDocument,
+  PreboardingSongDocument,
   StatsDocument,
   TestimonialDocument,
 } from '../../lib/sanity/types/marketing'
@@ -15,6 +16,7 @@ const excludeFromGeneratedIndex = [
   'brandDocumentQuery',
   'faqProjection',
   'statsProjection',
+  'preboardingSongsQuery',
 ]
 
 export function brandDocumentQuery(type: string, brand: Brands | string, projection?: string[]) {
@@ -84,4 +86,23 @@ export async function fetchMarketingAll(
       faqs: brandDocumentQuery('faq', brand, faqProjection(includeWebOnlyFaqs)),
     })
     .run<MarketingBundle>()
+}
+
+export interface PreboardingSong {
+  song_id: number
+  audio_snippet_url: string
+}
+
+export function preboardingSongsQuery(brand: PreboardingSongDocument['brand']) {
+  return groq<PreboardingSong[]>()
+    .and(f.combine(f.type('preboarding-song'), f.brand(brand)))
+    .order('order asc')
+    .select('"song_id": song_railcontent_id', '"audio_snippet_url": audio_snippet.asset->url')
+    .default([])
+}
+
+export async function fetchPreboardingSongs(
+  brand: PreboardingSongDocument['brand']
+): Promise<PreboardingSong[]> {
+  return preboardingSongsQuery(brand).run().recover([])
 }
