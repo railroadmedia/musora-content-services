@@ -278,7 +278,8 @@ import {
 	fetchMarketingFaqs,
 	fetchMarketingPracticeGoals,
 	fetchMarketingStats,
-	fetchMarketingTestimonials
+	fetchMarketingTestimonials,
+	fetchPreboardingSongs
 } from './services/marketing/marketing.ts';
 
 import {
@@ -812,6 +813,7 @@ export {
 	fetchPost,
 	fetchPosts,
 	fetchPracticeGoals,
+	fetchPreboardingSongs,
 	fetchPromotionalCampaigns,
 	fetchPublicAnnouncement,
 	fetchQuizAnswers,

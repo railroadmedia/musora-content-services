@@ -274,7 +274,8 @@ import {
 	fetchMarketingFaqs,
 	fetchMarketingPracticeGoals,
 	fetchMarketingStats,
-	fetchMarketingTestimonials
+	fetchMarketingTestimonials,
+	fetchPreboardingSongs
 } from './services/marketing/marketing.ts';
 
 import {
@@ -813,6 +814,7 @@ declare module 'musora-content-services' {
 		fetchPost,
 		fetchPosts,
 		fetchPracticeGoals,
+		fetchPreboardingSongs,
 		fetchPromotionalCampaigns,
 		fetchPublicAnnouncement,
 		fetchQuizAnswers,
