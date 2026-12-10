@@ -125,6 +125,12 @@ export function initializeService(config) {
       })
   }
 
+  import('./feature-flags/anonymous-id')
+    .then(({ loadAnonymousId }) => loadAnonymousId())
+    .catch(error => {
+      console.error('Failed to load the anonymous id:', error)
+    })
+
   /*
    * Reset only. This runs again whenever the session changes, and one user must
    * never read the flags fetched for another.
