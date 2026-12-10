@@ -4,7 +4,7 @@
 import { HttpClient } from '../../infrastructure/http/HttpClient'
 import type { Brand } from '../../lib/brands'
 import { globalConfig } from '../config'
-import { loadAnonymousId } from './anonymous-id'
+import { getAnonymousId, loadAnonymousId } from './anonymous-id'
 import type {
   EvaluationReason,
   ExposureReport,
@@ -99,7 +99,9 @@ async function load(brand: Brand): Promise<void> {
   attemptedAt[brand] = Date.now()
 
   // A guest's flags are assigned by this id, and MusoraApp's storage is async.
-  await loadAnonymousId()
+  if (getAnonymousId() === null) {
+    await loadAnonymousId()
+  }
 
   const payload = await client.get<FeatureFlagPayload>(`${FLAGS_URL}?brand=${encodeURIComponent(brand)}`)
 
