@@ -95,9 +95,9 @@ export interface PreboardingSong {
 
 export function preboardingSongsQuery(brand: PreboardingSongDocument['brand']) {
   return groq<PreboardingSong[]>()
-    .and(f.combine(f.type('preboarding-song'), f.brand(brand), f.defined('song->railcontent_id')))
+    .and(f.combine(f.type('preboarding-song'), f.brand(brand)))
     .order('order asc')
-    .select('"song_id": song->railcontent_id', '"audio_snippet_url": audio_snippet.asset->url')
+    .select('"song_id": song_railcontent_id', '"audio_snippet_url": audio_snippet.asset->url')
     .default([])
 }
 

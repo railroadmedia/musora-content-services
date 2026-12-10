@@ -138,8 +138,8 @@ export type PreboardingSongDocument = {
   _updatedAt: string
   _rev: string
   brand: "drumeo" | "pianote" | "singeo" | "guitareo" | "playbass"
-  /** Song */
-  song: { _type: "reference"; _ref: string }
+  /** Song Railcontent ID */
+  song_railcontent_id: number
   /** Audio Snippet */
   audio_snippet: { _type: "file"; asset: { _type: "reference"; _ref: string } }
   /** Order */

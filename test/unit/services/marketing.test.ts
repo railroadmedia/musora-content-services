@@ -65,11 +65,9 @@ describe('preboardingSongsQuery', () => {
   test('lists the brand songs in order with the song id and snippet url', () => {
     const built = preboardingSongsQuery('drumeo').build()
 
-    expect(built).toContain(
-      '*[_type == "preboarding-song" && brand == "drumeo" && defined(song->railcontent_id)]'
-    )
+    expect(built).toContain('*[_type == "preboarding-song" && brand == "drumeo"]')
     expect(built).toContain('order(order asc)')
-    expect(built).toContain('"song_id": song->railcontent_id')
+    expect(built).toContain('"song_id": song_railcontent_id')
     expect(built).toContain('"audio_snippet_url": audio_snippet.asset->url')
     expect(built).not.toContain('[0]')
   })
